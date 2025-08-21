@@ -1,7 +1,25 @@
+"use client";
+
 import Task from "@/components/Task";
-import { Info, Plus, Trash2 } from "lucide-react";
+import { Info, Plus } from "lucide-react";
+import { useEffect, useState } from "react";
+
+interface ITask {
+  title: string;
+  completed?: boolean;
+  deleted?: boolean;
+  id: number;
+}
 
 export default function Home() {
+  const [tasks, setTasks] = useState<ITask[]>([]);
+
+  useEffect(() => {
+    fetch("/api/tasks")
+      .then((res) => res.json())
+      .then(setTasks);
+  }, []);
+
   return (
     <div className="w-full px-4 py-36 min-h-dvh flex justify-center">
       <div className="w-full max-w-2xl flex flex-col gap-5">
@@ -31,19 +49,49 @@ export default function Home() {
 
         {/* Tarefas Pendentes*/}
         <div className="mt-4">
-          <Task title="Tarefa Pendente" />
+          {tasks
+            .filter((task) => !task.completed && !task.deleted)
+            .map((task) => (
+              <Task
+                key={task.id}
+                title={task.title}
+                id={task.id}
+                completed={task.completed}
+                deleted={task.deleted}
+              />
+            ))}
         </div>
 
         {/* Tarefas Concluídas */}
         <details className="mt-4">
           <summary className="mb-2">Concluídos</summary>
-          <Task title="Tarefa Concluída" />
+          {tasks
+            .filter((task) => task.completed && !task.deleted)
+            .map((task) => (
+              <Task
+                key={task.id}
+                title={task.title}
+                id={task.id}
+                completed={task.completed}
+                deleted={task.deleted}
+              />
+            ))}
         </details>
 
         {/* Tarefas Descartadas */}
         <details>
           <summary className="mb-2 text-red-500">Descartadas</summary>
-          <Task title="Tarefa Descartada" deleted />
+          {tasks
+            .filter((task) => task.deleted)
+            .map((task) => (
+              <Task
+                key={task.id}
+                title={task.title}
+                id={task.id}
+                completed={task.completed}
+                deleted={task.deleted}
+              />
+            ))}
         </details>
       </div>
     </div>

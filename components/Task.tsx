@@ -4,12 +4,14 @@ interface ITask {
   title: string;
   completed?: boolean;
   deleted?: boolean;
+  id: number;
 }
 
 export default function Task({
   title,
   completed = false,
   deleted = false,
+  id
 }: ITask) {
   return (
     <div className="h-15 flex items-center justify-between p-2 gap-3 px-4 bg-foreground/5  rounded-2xl">
@@ -17,7 +19,7 @@ export default function Task({
         <input
           type="checkbox"
           name=""
-          id=""
+          id={`${id}`}
           className="w-4 h-4 bg-foreground cursor-pointer"
           defaultChecked={completed}
         />
