@@ -1,3 +1,4 @@
+import Task from "@/components/Task";
 import { Info, Plus, Trash2 } from "lucide-react";
 
 export default function Home() {
@@ -20,7 +21,7 @@ export default function Home() {
         <div className="w-full flex gap-4">
           <input
             type="text"
-            className="border-b border-foreground/40 flex-1 p-2"
+            className="border-b border-foreground/40 flex-1 p-2 "
             placeholder="Nome da tarefa..."
           />
           <button className="bg-foreground w-10 h-10 rounded-full text-background flex items-center justify-center">
@@ -30,40 +31,19 @@ export default function Home() {
 
         {/* Tarefas Pendentes*/}
         <div className="mt-4">
-          <div className="border h-15 flex items-center justify-between p-2 gap-3 px-4 border-foreground/40 rounded-2xl">
-            <div className="flex gap-3 items-center">
-              <input type="checkbox" name="" id="" className="w-4 h-4" />
-              <p>Nome da tarefa</p>
-            </div>
-            <div>
-              <Trash2 className="w-5 h-5 text-red-500" />
-            </div>
-          </div>
+          <Task title="Tarefa Pendente" />
         </div>
 
         {/* Tarefas Concluídas */}
         <details className="mt-4">
           <summary className="mb-2">Concluídos</summary>
-          <div className="border h-15 flex items-center justify-between p-2 gap-3 px-4 border-foreground/40 rounded-2xl">
-            <div className="flex gap-3 items-center">
-              <input type="checkbox" name="" id="" className="w-4 h-4" />
-              <p>Nome da tarefa</p>
-            </div>
-            <div>
-              <Trash2 className="w-5 h-5 text-red-500" />
-            </div>
-          </div>
+          <Task title="Tarefa Concluída" />
         </details>
 
         {/* Tarefas Descartadas */}
         <details>
           <summary className="mb-2 text-red-500">Descartadas</summary>
-          <div className="border h-15 flex items-center justify-between p-2 gap-3 px-4 border-foreground/40 rounded-2xl">
-            <div className="flex gap-3 items-center">
-              <input type="checkbox" name="" id="" className="w-4 h-4" />
-              <p>Nome da tarefa</p>
-            </div>
-          </div>
+          <Task title="Tarefa Descartada" deleted />
         </details>
       </div>
     </div>
