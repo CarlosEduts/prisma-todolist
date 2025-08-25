@@ -21,11 +21,28 @@ export default function Home() {
       .then(setTasks);
   }, []);
 
+  // Função para criar nova tarefa
   const createNewTask = async () => {
     const res = await fetch("/api/tasks", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ title: newTask }),
+    });
+
+    const data = await res.json();
+    setTasks(data.tasks);
+  };
+
+  // Função para modificar o status da tarefa (completed, deleted)
+  const modifyTask = async (
+    id: ITask["id"],
+    completed: ITask["completed"],
+    deleted: ITask["deleted"]
+  ) => {
+    const res = await fetch("/api/tasks", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, completed, deleted }),
     });
 
     const data = await res.json();
@@ -77,6 +94,7 @@ export default function Home() {
                 id={task.id}
                 completed={task.completed}
                 deleted={task.deleted}
+                onClick={modifyTask}
               />
             ))}
         </div>
@@ -93,6 +111,7 @@ export default function Home() {
                 id={task.id}
                 completed={task.completed}
                 deleted={task.deleted}
+                onClick={modifyTask}
               />
             ))}
         </details>
@@ -109,6 +128,7 @@ export default function Home() {
                 id={task.id}
                 completed={task.completed}
                 deleted={task.deleted}
+                onClick={modifyTask}
               />
             ))}
         </details>
