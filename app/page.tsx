@@ -31,6 +31,7 @@ export default function Home() {
 
     const data = await res.json();
     setTasks(data.tasks);
+    setNewTask("")
   };
 
   // Função para modificar o status da tarefa (completed, deleted)
