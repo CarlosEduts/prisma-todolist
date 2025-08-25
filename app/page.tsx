@@ -2,7 +2,7 @@
 
 import Task from "@/components/Task";
 import { Info, Plus } from "lucide-react";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 interface ITask {
   title: string;
@@ -13,12 +13,24 @@ interface ITask {
 
 export default function Home() {
   const [tasks, setTasks] = useState<ITask[]>([]);
+  const [newTask, setNewTask] = useState<string>("");
 
   useEffect(() => {
     fetch("/api/tasks")
       .then((res) => res.json())
       .then(setTasks);
   }, []);
+
+  const createNewTask = async () => {
+    const res = await fetch("/api/tasks", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title: newTask }),
+    });
+
+    const data = await res.json();
+    setTasks(data.tasks);
+  };
 
   return (
     <div className="w-full px-4 py-36 min-h-dvh flex justify-center">
@@ -41,8 +53,15 @@ export default function Home() {
             type="text"
             className="border-b border-foreground/40 flex-1 p-2 "
             placeholder="Nome da tarefa..."
+            value={newTask}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+              setNewTask(e.target.value);
+            }}
           />
-          <button className="bg-foreground w-10 h-10 rounded-full text-background flex items-center justify-center">
+          <button
+            className="bg-foreground w-10 h-10 rounded-full text-background flex items-center justify-center"
+            onClick={() => createNewTask()}
+          >
             <Plus />
           </button>
         </div>

@@ -11,10 +11,10 @@ export default function Task({
   title,
   completed = false,
   deleted = false,
-  id
+  id,
 }: ITask) {
   return (
-    <div className="h-15 flex items-center justify-between p-2 gap-3 px-4 bg-foreground/5  rounded-2xl">
+    <div className="h-15 flex items-center justify-between p-2 gap-3 px-4 bg-foreground/5  rounded-2xl mb-3">
       <div className="flex gap-3 items-center">
         <input
           type="checkbox"
